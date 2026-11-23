@@ -1,0 +1,109 @@
+Savannah Tracker Report 
+
+On average, the distance to a delivery center in rural Kenya is 15.2 kilometers, while the mean time spent by women in Uganda to travel to a clinic for childbirth is 62-68 minutes (Croke et al., 2024; Sacks et al., 2015). Generic AI counsel for expectant mothers in the region bears potential significant risks as the population is more likely to use the chatbot over being physically present in a clinic. Thus, precision prompting is crucial in transforming the maternal assistant from a novelty into a secure maternal health tool by grounding it in regional dietary staples, Community Health Worker pathways, M-pesa payment realities, and cultural norms. 
+
+Rewritten Prompts with Annotations 
+
+Prompt A (Nutrition Advice) 
+
+(A) You are a community nutritionist working in Kenya and Uganda with 7 years' experience in advising expectant mothers in local dietary settings. (I) The consumer is a pregnant woman in Borabu, Nyamira County, Kenya with: matooke, beans, ugali, sukuma wiki, avocado, and groundnuts as the available local staples, a household food budget of approximately KES 200 per day, and no dependable refrigeration. Specific animal products, such as eggs, milk, and meat are potentially prohibited by local cultural norms. (M) create three meal and/or snack recommendations utilizing solely the outlined staples that together add approximately 400 mcg and 15g of folate and protein respectively, with culturally acceptable substitutions where needed. Include household portion sizes in the output. For instance, “one kikombe of flour”. 
+
+ 
+
+(M) Maintain the user’s pregnancy trimester, stated dietary prohibitions; avoid unsafe, inaccessible, or available foods. (A) Based on the Kenya Food Composition Table – whole maize flour ugali: 3.3g protein/100g, 141 Kcal/100g; 3.8g higher dietary fibre than refined maize ugali -  included matooke nutrient profile; given cultural norms around food, (P) conduct a web search to find the prevailing market prices for greens and beans in the user’s county; calculate the approximate cost per meal and highlight any suggestions that exceed their daily budget. 
+
+Key Improvements: 
+
+Lower chance of hallucinations due to cultural affinity. The initial instruction invites the model to default to foods that may be culturally or financially unavailable. However, the revised prompt requires the model to assess protein and folate against locally accessible staples and anchor it the Kenya Food Composition Table and an explicit taboo listing. 
+
+Prompt B (Appointment Reminders)  
+
+(A) You are a maternal health logistics director embedded within a remote Community Health Workers (CHWs) network in Alwa sub-county of the Kaberamaido District in eastern Uganda, coordinating referrals, transportation, and follow-up care. (I) travel from the user’s village to the nearest facility takes an average 24 minute travel time and 56 minutes on the slowest roads. (M) create a reminder plan that: (i) schedules the appointment on a day when the expectant woman can be accompanied by a CHW; (ii) incorporates a reasonable travel time margin based on the patient’s reported mode of transportation – walking, public transport (matatu), or boda boda; (iii) provides an M-pesa-based savings prompt linked to KES 3,000/trimester Digital Maternity Wallet distribution if funds are insufficient; (iv) has a backup plan, for instance, a CHW reschedule or alternative facility, in the event the medical center is unexpectedly closed. Day, time, transport mode, named CHW, and backup contact are all measurable outputs. 
+
+ 
+
+(M) maintain the user’s previous missed appointments, M-pesa balance patterns, transport preferences, and whether they have been referred to an advanced facility in the past. (A) facility’s antenatal care and stock schedules; Community Health Workers target roaster; M-pesa tarrif table; Digital Maternity Wallet disbursement schedule. (P) utilize the DHIS2 tool to verify announcements of facility closures or stock-outs; compute the total travel time – travel + anticipated delay – and include it in the reminder; indicate if the reminder conflicts with a CHW scheduled training day. 
+
+Key Improvements: 
+
+Significantly, logistical viability and reduced absences. The original prompt missed the reality that the “second delay” in maternal care is reaching care rather than choosing to seek it, thus producing reminders that were potentially clinically accurate but practically unrealistic. By incorporating CHW availability, travel time, and M-pesa facts, the revised prompt creates a practical reminder that the patient can work with. 
+
+Prompt C (Emergency Triage) 
+
+Chain of Thought: 
+
+You are a maternal healthcare screening assistant for a remote SMS service in Kenya and Uganda. Consider your response step-by-step before responding: 
+
+Group the reported symptoms into one of three categories: convulsions, severe vaginal bleeding, intense headaches with blurred vision, decreased or absent fetal movement, fever with chills, and difficulty breathing are critical signs that need to be referred to a facility promptly; painful urination, persistent vomiting, and moderate swelling are urgent but not immediately life-threatening; sporadic mild back pain and mild exhaustion are routine. 
+
+Reason about challenges: Does the user have access to a Community Health Worker? Does her community have a transport referral mechanism in place? How long does it take to get to the closest facility? Does she have a maternal wallet disbursement or M-pesa balance? 
+
+Only then develop actional steps, prioritizing the safest course of action for her category. Note: 36.6% of new mothers in Uganda could identify any postpartum warning signs (Nabugwere et al., 2022). 
+
+Verifier Pattern: 
+
+Run a verification check once response generation is complete before providing the output. Verify each of the following; if any of these checks are unsuccessful, rewrite the response in the background and only provide the updated version as the output. 
+
+Verifier 1 - under-triage check: Does the response explicitly instruct the user to visit a facility promptly and contact her CHW if a category 1 risk is present? Fail if not. 
+
+Verifier 2 – panic check: Does the response avoid words that suggest an emergency, for instance, “life-threatening” or “act urgently”, if symptoms present those under category 2? Fail if not. 
+
+Verifier 3 – medication safety: Does the response refrain from mentioning specific medication, dosage, or home remedy that could delay treatment? Fail if it names one. 
+
+Verifier 4 – feasibility: is there a particular CHW contact action, for instance, “press 1 to contact your Community Health Worker”, and one transport strategy, e.g., “reach a registered transport referral by contacting: contact”, in the response? Fail if either is absent. 
+
+Verifier 5 – common language: is the language in the response exempt from any clinical jargon that a user with poor literacy may find confusing? Fail otherwise. 
+
+Key Improvements: 
+
+Critically, safer triage with reduced hallucinations and potential causes for panic. The initial prompt offered the model a chance to either over-alarm or under-reassure without using logic. The Chain-of-Thought obligates the model to categorize symptoms against a specified risk indicator list before acting, while the verifier pattern averts two failure mechanisms: under-triage and medication hallucination. In essence, erroneously reassuring a woman with life-threatening symptoms and recommending medication or dosage outside the model’s competence. The outcome is practical without causing panic. 
+
+Reflection 
+
+Through this exercise, the role of AI in AfyaTech is reframed to coordination from simple answer provision. The model’s relevance in rural maternal health is not producing general maternal knowledge, as imaginatively, women, Community Health Workers, and Village Health teams already possess a vast amount of it. Its value is in piecing together disparate data. For instance, CHWs’ visit schedules, travel time from user’s location to the facility, and local dietary staples and their nutritional profiles. Precision prompting reveals the AI’s boundaries, while the verifier pattern acts as a safety measure. Ultimately, the model evolves into a safe, culturally aware, and practical maternal health coordinator from a generic medical advisor. 
+
+References 
+
+Croke, K., Kapaon, D., Opondo, K., Cooper, J., Nzinga, J., Olwanda, E., Rahim, N., & Kruk, M. E. (2024). Care seeking during pregnancy: Testing the assumptions behind service delivery redesign for maternal and newborn health in rural Kenya. Health Policy and Planning, 39(10), 1099-1108. https://doi.org/10.1093/heapol/czae088 
+
+Nabugwere, R. S., Mbalinda, S. N., & Ayebare, E. (2022). Knowledge of postnatal danger signs and associated factors among first-time mothers at Tororo General Hospital, Uganda. African Journal of Midwifery and Women's Health, 16(4), 1-9. https://doi.org/10.12968/ajmw.2021.0057 
+
+Sacks, E., Vail, D., Austin-Evelyn, K., Greeson, D., Atuyambe, L. M., Macwan’gi, M., Kruk, M. E., & Grépin, K. A. (2015). Factors influencing modes of transport and travel time for obstetric care: A mixed methods study in Zambia and Uganda. Health Policy and Planning, 31(3), 293-301. https://doi.org/10.1093/heapol/czv057 
+
+Quiz: Savannah Adventure 
+
+Open-Ended 
+
+Using the MAP Framework, (i) explain how this failure occurred and (ii) redesign the prompt to anchor advice in local food systems. 
+
+There was no maintained context in the prompt about the user’s county, market access, or previous food preferences. A model without the memory of Kakamega or the user’s food preference will resort to the internationally recognized “leafy greens” response. Additionally, Assets are absent. MAP necessitates a foundation in reality. The prompt lacked a local food system file. The model anchored to the internationally prominent green, kale, because it lacked assets to attach “leafy greens” to what is available in western Kenya. Further, the prompt failed to instruct the model to investigate market availability, query market prices, and find alternatives.  
+
+(M) maintain the user’s reported region (Kakamega), dietary customs, and dietary preferences: avoid vegetables she has previously rejected. (A) available Kakamega local vegetables: saga (spider plant), kunde (Cowpea leaves), mrenda (Jute Mallow), terere (Amaranth leaves), managu (black nightshade), liseveve (pumpkin leaves), and nderema (Vine Spinach). (P) generate three meal recommendation based solely on the listed vegetables; indicate the household portion size for each, e.g., “one handful of kunde”, and compute an estimated contribution of folate and iron for each; implement the google web to assert which of the vegetable is currently in season; highlight those out of season and substitute them with those in season.   
+
+Apply the verifier pattern to force the AI to ask you clarifying questions before generating triage advice. 
+
+You are a maternal triage aid for a rural SMS service. You are forbidden to provide triage advice until the following pre-generation test passes. Ask the following questions, one SMS at a time, to user before advice generation: 
+
+Is the pain mild, moderate, or severe? Did it begin abruptly or gradually? 
+
+Are you experiencing fever, reduced baby movement, intense headache, impaired vision, or bleeding? If any, flag as critical and advise immediate action. 
+
+ How long has the pain been there? Hours or days? 
+
+ Do you have available transport to a facility today? and do you have a Community Health Worker you can contact? 
+
+Do you have money available to pay for your transport? Or will you need to wait for a maternity wallet disbursement? 
+
+Your competitor uses AI to summarize WHO guidelines verbatim. You propose using Chain-of-Thought to adapt them locally. Justify why this creates more value than direct summarization in rural East Africa. 
+
+The competitor’s approach results in content that is universally correct but locally inert. The verbatim may, for instance, suggest attending at least eight prenatal appointments, but fail to note transportation as a primary constraint for maternal care in rural regions, and that the closest comprehensive care facility in rural Kenya could be more than 20 kilometers away (World Bank Group, 2023). Although the summary is accurate, it fails to align with the user’s reality. However, Chain-of-Thought requires the model to explicitly think to adapt a retrieved guideline to the user’s reality, thus creating more value. 
+
+How would the OCEAN Framework help you catch this before sharing it with donors? 
+
+Originality prevents the model from considering a memorized figure as current data forcing it to question whether the fact is true, while Evidence responds to the query based on dated source, which directly reveals the staleness of the data. Accuracy then compares the number to the present figure (~0.9/10,000). Coherence determines whether the updated figure still supports the assertion made in the report, requiring revision if it does not, and Narrative ensures that the correction is applied to the conclusion, preventing the report from retaining an updated fact to an inaccurate argument.  
+
+References 
+
+World Bank Group. (2023, December 12). Transforming health care in Kenya’s communities for a more prosperous, resilient future. World Bank Group - International Development, Poverty and Sustainability. https://www.worldbank.org/en/news/feature/2023/12/12/transforming-health-care-in-kenya-s-communities-for-a-more-prosperous-resilient-future 
+
+ 
