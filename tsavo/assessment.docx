@@ -1,0 +1,113 @@
+Tsavo Assessment
+
+Introduction 
+
+AI fluency is important in African education because generic, Western-centric outputs exacerbate equity gaps. Thus, EduSavvy requires structured delegation, accurate description, critical discernment, and diligent deployment for AI to respect Kenta CBC and Uganda PLE, low-bandwidth realities, and communal learning standards, while holding instructors accountable.  
+
+Interaction A (Science Tutoring) 
+
+Modality: Augmentation, involving a teacher and an AI co-plan. The teacher remains full authority 
+
+Delegation 
+
+Human Teacher: defines the CBC/PLE strand, chooses a local crop or setting, checks misconceptions, and approves the final explanation. AI: creates a detailed explanation, generates local analogy, and drafts two testing questions. Collaborative: the teacher and AI work collaboratively to develop grade-level and culturally relevant material. Platform Awareness: low-bandwidth text-first design, no video reliance, student data handling compliance with Kenya DPA 2022. 
+
+Description 
+
+Product: three short paragraphs and an additional two comprehension questions, utilizing maize, or matooke. Process: “Reason step-by-step internally and present only three concise reasoning steps.” Performance: supportive peer instructor, not an examiner. Delimiters: ### Curriculum ### and ### Student question ### distinguish context from task. Multi-shot: display two authorized local samples before output production. Prompt skeleton: “You are a supportive Science tutor for seventh graders. Explain photosynthesis using maize or matooke. Product: three short paragraphs and two questions. Process: outline three succinct steps. Performance: encouraging, no jargon. ### Curriculum: Kenya CBC Grade 7 ### ### Student question: Explain photosynthesis ###” 
+
+Discernment Safeguards 
+
+Product: Teachers verify accuracy using curriculum design and textbooks that have been approved by KICD. Process: the teacher looks for fallacies in the argument, such as “plants eat soil.” Performance: the teacher asserts that the tone is supportive rather than condescending, and students must respond to one evaluation question. 
+
+Diligence 
+
+The teacher confirms all scientific claims before releasing the AI-assisted draft, and no student-identifying data is provided to the model without consent. 
+
+Temperature 
+
+Low (0.2 to 0.3) – science tutoring requires factual accuracy and curriculum congruence. Creativity is limited to selecting a safe local analogy. 
+
+RAG 
+
+Retrieves teacher notes, approved CBC/PLE science textbooks, verified local crop examples, and KICD curriculum plans. This averts hallucinations like “maple trees in winter”, or incorrect photosynthetic steps.  
+
+Negative Prompting 
+
+“Avoid using not-East African examples, such as maple trees or seasons like winter.” 
+
+Interaction B (Math Homework Help) 
+
+Modality: Agency. The AI operates autonomously with students while adhering to clear knowledge and conduct boundaries with human escalation triggers 
+
+Delegation 
+
+Human: establishes approved math problem bank, escalation guidelines, grade levels, and transcript audits. AI: uses low-bandwidth SMS/WhatsApp-style messaging to operate an autonomous “digital ranger” that provides hints. Task split: AI provides guidance and verifies procedures, while the instructor handles recurring failure, misunderstandings, and safety.  
+
+Description 
+
+Product: brief hint messages, ideally less than 160 characters, and, if necessary, a similar working example. Process: The Socratic hint ladder method, which involves asking students to: restate, provide one hint, a comparable example, and then escalate. Performance: a patient and supportive coach, who never shames the learner. Behavior patterns: greet and ask for learner’s attempt, offer one tip at a time, after two unsuccessful attempts, escalate the matter to the teacher. Knowledge boundaries: CBC/PLE math only, approved methods only, no advanced topics, local units and currency, no personal data, and no complete responses on intial request. 
+
+Discernment Safeguards 
+
+Teacher inspects reasoning records, flags repeated incorrect responses or requests that deviate from the syllabus and conducts weekly transcript audits. Process Discernment: verify that hints scaffold rather than disclose answers. Performance Discernment: Check that tone remains supportive for low-confidence learners in rural areas.  
+
+Diligence 
+
+Transparent greeting: “Hello, I am an AI math tutor. How can I assist you today?” Privacy limits: safeguarding escalation for personal information or distress and the teacher remains the final authority.  
+
+Temperature 
+
+Low (0.1 - 0.2) - Deterministic algebra steps are required. Low temperatures discourage the creation of inventive but incorrect formulas. 
+
+RAG 
+
+Retrieves the KICD/PLE syllabus outcomes, marking schemes, approved problem bank, and cached worked examples. It averts hallucinated formulas, out-of-syllabus methods, and incorrect final answers. Further, low-bandwidth use is supported by cached retrieval. 
+
+Negative Prompting 
+
+Do not provide the final answer immediately, and do not use dollars, miles, or formulas outside the approved syllabus.  
+
+Interaction C (Parent Progress Report) 
+
+Modality: Automation with a rigorous human review gate. AI creates a draft, which the instructor verifies and sends. 
+
+Delegation 
+
+Human: A human instructor establishes the final approval, thresholds, tone guideline, and report template. AI: uses verified data fields to draft a plain-language summary. Parent: gets the summary once the teacher gives their approval and can request a human review.  
+
+Description 
+
+Product: a one-page report in straightforward English that includes a growth note, a home action, and a confirmed quiz score table. Process: retrieve data, compare to curriculum standards, draft, flag missing data. Performance: growth-oriented, considerate, and nonjudgemental.  
+
+Discernment Safeguards 
+
+Product: each score is compared to the LMS. Process: Each claim must link to a data field; no predictions. Performance: Language assessed for cultural and stigma bias. 
+
+Diligence 
+
+Creation Diligence: avoid deficit labels, check for bias for rural, girls, low-income, and pastoralist learners. Transparency Diligence: “AI-assisted creation reviewed by instructor” is stated in the header. Deployment Diligence: Before mailing, the teacher verifies each score and comment, and that no grades are falsified.  
+
+Temperature 
+
+Low (0.1) - The students’ progress report must be factual, not creative. 
+
+RAG 
+
+Retrieves KICD/PLE standards, teacher comments, attendance, and actual LMS quiz results. This prevents fake comments or hallucinated grades, and in the event of missing data, the report expresses that transparently instead of speculating. 
+
+Negative Prompting 
+
+Do not use deficit descriptors, such as “slow” or “lazy”, and do not assume discipline, ability, or family situations from missing data.  
+
+Reflection 
+
+	Transition from Automation to Augmentation shifts the learner to a co-reasoner, as AI requests attempts, offers suggestions, and the teacher verifies the local examples used. Augmentation decreases generic copying and builds metacognition, while escalation triggers keep teachers embedded within the system. In addition, Agency produces a configurable autonomous ranger that independently supports many students within bandwidth and curriculum constraints. Further, rural learners receive precise, localized support, teachers shift from repetitive explanation to high diagnosis, and parents receive clear, data-driven reports. This progression enhances equity. Thus, fluency increases learning advantage rather than fragility, provided Discernment and Diligence remain mandatory at every exchange.  
+
+ 
+
+ 
+
+ 
+
+ 
