@@ -105,7 +105,125 @@ Reflection
 	Transition from Automation to Augmentation shifts the learner to a co-reasoner, as AI requests attempts, offers suggestions, and the teacher verifies the local examples used. Augmentation decreases generic copying and builds metacognition, while escalation triggers keep teachers embedded within the system. In addition, Agency produces a configurable autonomous ranger that independently supports many students within bandwidth and curriculum constraints. Further, rural learners receive precise, localized support, teachers shift from repetitive explanation to high diagnosis, and parents receive clear, data-driven reports. This progression enhances equity. Thus, fluency increases learning advantage rather than fragility, provided Discernment and Diligence remain mandatory at every exchange.  
 
  
+Quiz: Tsavo Adventure 
 
+Open-Ended 
+
+EduSavvy’s AI told a student in Turkana: "Plants need snowmelt for water." This caused confusion—snow doesn’t exist there. Using the 4D Framework, diagnose which competencies failed and redesign the prompt to anchor science in local ecology 
+
+Failed Competencies 
+
+Delegation: Goal awareness failed because ecological grounding was not necessary. Platform Awareness failed: no recovery of the local context. Task Delegation failed: Rather than using approved Turkana ecology, AI was left to invent examples. 
+
+Description: The product lacked local context requirement, while the Process failed to require checking whether the analogy exists locally, and Performance failed to define a local tutor persona. Further, snow was not precluded by any Negative Prompting.  
+
+Discernment: Product Discernment failed: “snowmelt” was accepted even though it was inaccurate for Turkana. Process Discernment failed because there lacked verification of whether the water source was plausible. 
+
+Diligence: Creation Diligence failed: examples from temperate zones were favored. Deployment Diligence failed: there was no instructor fast-check before student exposure.  
+
+Redesigned prompt with 4D annotations 
+
+Delegation:  
+
+The teacher defines the CBC/PLE strand and approves Turkana examples. AI drafts explanations and questions. A collaborative review is performed before release.  
+
+Description:  
+
+Product: three brief paragraphs and two comprehension questions explaining photosynthesis using Turkana ecology. In essence, acacia shade, boreholes, dry riverbeds, or hardy shrubs. Process: “Explain three succinct reasoning steps: food production, water use, and sunlight absorption.” Performance: supportive local science tutor and avoid jargon. Delimiters: ### Curriculum ### and ### Student question ###. Multi-shot: Provide two Turkana instances that have been approved before generation. 
+
+Discernment Safeguards 
+
+The teacher verifies the water example’s ecological validity, verifies accuracy against KICD-approved material, and the student responds to one checking question.  
+
+Diligence 
+
+AI assistance should be disclosed, and teachers should confirm all scientific claims before sharing them.  
+
+Temperature 
+
+Low (0.2 - 0.3): Accuracy in science is critical. Creativity is limited to selecting a safe local parallel. 
+
+	RAG 
+
+Retrieves KICD curriculum designs, approved scientific texts, and teacher examples, and includes Turkana ecology notes. This prevents “snowmelt”, or temperate-zone hallucinations. 
+
+	Negative Prompting 
+
+“Do not use ‘snowmelt’ or non-East African water sources. 
+
+A parent received an AI-generated report stating: "Your child is in the bottom 10% nationally." This is false—EduSavvy has no national benchmark data. Apply Deployment Diligence to design a verification protocol that prevents such harmful hallucinations. 
+
+Core failure: without a national benchmark dataset, the AI made a nationwide comparative claim. This violates Product Discernment and Deployment Diligence. 
+
+Verifier Protocol 
+
+Data Contract before generation 
+
+Only verified LMS fields: quiz results, attendance, instructor remarks, and curriculum standards may be used in reports. 
+
+Unless there is a certified national benchmark registry with source, date, sample, and technique, national percentile/ranking is forbidden. 
+
+“Not enough data” must be displayed when there is missing data, never an estimated rank. 
+
+Generation guardrails 
+
+Description: The product is a one-page, plain-language report that includes a growth note, a verified score table, and a home action.  
+
+Process: Data retrieval, curriculum standard mapping, drafting, and gap flagging. 
+
+Performance: growth-oriented, courteous, and nonjudgmental. 
+
+Temperature: Low (0.1) - Factual based on the data, not creative. 
+
+Automated Validation 
+
+Each numerical claim needs to link to a particular LMS field. 
+
+Reject outputs that contain “national”, “top/bottom%”, “rank”, or “percentile” if a confirmed benchmark field is missing. 
+
+Check for bias in rural, low-income, girl, or pastoralist learners, and block labels that indicate deficiencies. 
+
+Human Signoff 
+
+Before mailing, the teacher reviews each score and comment. 
+
+Parents can request a human review. 
+
+Audit and remediation 
+
+Record instructor edits, prompts, outputs, and validation outcomes. 
+
+Update guardrails, investigate underlying causes, and issue corrections if a damaging claim is sent.  
+
+	RAG 
+
+Retrieves only authorized LMS records, curriculum standards, and teacher notes. Thus, nonexistent national data is not used. If national benchmarks are unavailable, RAG issues a notification that benchmarks are unavailable. 
+
+Negative Prompting 
+
+“Do not use deficit labels like ‘slow’ or ‘lazy’, and do not infer percentile, ability, national rank, discipline, or family circumstances from missing data. 
+
+ Your competitor uses AI at Automation level—generating static quizzes. You propose operating at Augmentation level: AI drafts quiz variants, you select based on classroom feedback, then AI iterates. Justify why this co-pilot approach builds better learning outcomes over time. 
+
+4D Augmentation Design 
+
+Delegation: AI drafts quiz variations, and instructors select them based on classroom feedback. AI iterates. AI manages variation and drafting, while teachers make educational judgments. 
+
+Description: Specify the format, local context, misconception targets, variant types, and difficulty range. Process: Create variations, teacher chooses; AI makes revision based on human feedback.  
+
+Discernment: The teacher assesses the quality of the items, student responses, and whether distractors reveal errors. AI does not self-approve.  
+
+Diligence: Final items are approved by the teacher, bias and answer leakage are checked, and student data is not used inappropriately. 
+
+Justification: Static quizzes generated from automation are unable to learn from real-world classroom experiences. However, augmentation creates a feedback loop: instructor observation, variant selection, AI iteration, and improved item calibration. Over time, this reduces bias, enhances formative assessment, addresses misconceptions, and maintains instructor control. 
+
+An AI tutor configured as an Autonomous Ranger gave a Muslim student in Mombasa a math problem involving pork pricing. How would Creation Diligence + Negative Prompting have prevented this cultural offense? 
+
+Creation Diligence constructs the guardrail, while negative prompting enforces it at generation time. Negative prompting example: “Use neutral local products like mangoes, watermelons, dates, or bus fare instead of pork, alcohol, gambling, religious symbols, or instances of pricing that re sensitive to religious belief.” 
+
+ 
+
+ 
  
 
  
